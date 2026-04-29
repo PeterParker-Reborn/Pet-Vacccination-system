@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+<h2>Login</h2>
+
+<form method="POST">
+    <input type="text" name="username" placeholder="Username">
+    <input type="password" name="password" placeholder="Password">
+    <select name="role" required>
+    <option value="user">User (Pet Owner)</option>
+    <option value="admin">Admin (Hospital)</option>
+    </select>
+    <button>Login</button>
+</form>
+
+<a href="/register" class="btn" style="background:#fff; color:#10B981; border:2px solid #10B981;">
+    Create Account
+</a>
+</div>
+
+{% endblock %}

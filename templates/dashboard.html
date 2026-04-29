@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>WELCOME — {{ session['user'] }}</h2>
+
+<hr style="border:none; height:1px; background:#eee; margin-bottom:20px;">
+
+<div class="grid">
+
+    <!-- HERO -->
+    <div class="card wide" style="display:flex; align-items:center; justify-content:space-between;">
+        <div>
+            <h3>Your Pet Care Companion 🐾</h3>
+            <p style="color:#666;">Track vaccinations and manage pets easily.</p>
+        </div>
+        <img src="/static/dog.png" class="pet-img">
+    </div>
+
+    <!-- DUE -->
+    <div class="card due">
+        <h3>⚠ Due Vaccinations</h3>
+        <h1 style="font-size:42px;">{{ due_count }}</h1>
+        <p>Stay on top of pet health</p>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="card">
+        <h3>Quick Actions</h3>
+        <a href="/add_owner" class="btn">+ Add Owner</a>
+        <a href="/add_pet" class="btn">+ Add Pet</a>
+        <a href="/request_vaccine" class="btn">📅 Request Vaccination</a>
+    </div>
+
+    <!-- RECENT -->
+    <div class="card wide">
+        <h3>Recent Activity</h3>
+        {% if recent %}
+            {% for r in recent %}
+                <p style="border-bottom:1px solid #eee; padding:6px;">
+                    🐾 <b>{{ r.name }}</b> → {{ r.vaccine_name }}
+                </p>
+            {% endfor %}
+        {% else %}
+            <p style="color:#888;">No recent activity</p>
+        {% endif %}
+    </div>
+
+    <!-- IMAGE -->
+    <div class="card" style="text-align:center;">
+        <img src="/static/cat.png" class="pet-img">
+        <p><b>Happy Pets 🐾</b></p>
+        <p style="font-size:13px; color:#666;">Healthy life matters</p>
+    </div>
+
+    <!-- NAV -->
+    <div class="card action-card">
+        <a href="/view_records">📊 View Records</a>
+    </div>
+
+    <div class="card action-card">
+        <a href="/view_pets">🐶 View Pets</a>
+    </div>
+
+</div>
+
+{% endblock %}

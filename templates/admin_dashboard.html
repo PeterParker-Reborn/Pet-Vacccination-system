@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>PET CARE VACCINATION🏥</h2>
+
+<hr style="border:none; height:1px; background:#eee; margin-bottom:25px;">
+
+<div class="grid">
+
+    <!-- STATS -->
+    <div class="card">
+        <h4>Total Pets</h4>
+        <h1>{{ total_pets }}</h1>
+    </div>
+
+    <div class="card">
+        <h4>Total Records</h4>
+        <h1>{{ total_records }}</h1>
+    </div>
+
+    <div class="card">
+        <h4>Pending Requests</h4>
+        <h1 style="color:#F59E0B;">{{ pending_requests }}</h1>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="card full">
+        <h3>Core Actions</h3>
+
+        <a href="/add_vaccine" class="btn">💉 Add Vaccine</a>
+        <a href="/add_record" class="btn">📝 Record Vaccination</a>
+        <a href="/admin_requests" class="btn">📩 Manage Requests</a>
+    </div>
+
+    <!-- MANAGEMENT -->
+    <div class="card wide">
+        <h3>Data Management</h3>
+
+        <a href="/view_records" class="btn">📊 View All Records</a>
+        <a href="/view_pets" class="btn">🐶 View All Pets</a>
+    </div>
+
+    <!-- RECENT ACTIVITY -->
+    <div class="card">
+        <h3>Recent Activity</h3>
+
+        {% if recent %}
+            {% for r in recent %}
+                <p style="border-bottom:1px solid #eee; padding:8px;">
+                    🐾 <b>{{ r.pet_name }}</b> → {{ r.vaccine_name }}
+                </p>
+            {% endfor %}
+        {% else %}
+            <p style="color:#888;">No recent activity</p>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

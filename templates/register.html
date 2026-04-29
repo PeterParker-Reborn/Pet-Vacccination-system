@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+<h2>Register</h2>
+
+<form method="POST">
+    <input type="text" name="username">
+    <input type="password" name="password">
+    <button>Register</button>
+</form>
+
+<a href="/login" class="btn" style="background:#fff; color:#10B981; border:2px solid #10B981;">
+    Back to Login
+</a>
+</div>
+
+{% endblock %}

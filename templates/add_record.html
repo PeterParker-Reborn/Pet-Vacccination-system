@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+<h2>Add Vaccination Record</h2>
+
+<form method="POST">
+
+    <select name="pet_id">
+        {% for pet in pets %}
+        <option value="{{ pet.pet_id }}">{{ pet.name }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="vaccine_id">
+        {% for v in vaccines %}
+        <option value="{{ v.vaccine_id }}">{{ v.vaccine_name }}</option>
+        {% endfor %}
+    </select>
+
+    <input type="date" name="date">
+    <input type="date" name="next_due">
+
+    <button>Add Record</button>
+
+</form>
+
+</div>
+
+{% endblock %}

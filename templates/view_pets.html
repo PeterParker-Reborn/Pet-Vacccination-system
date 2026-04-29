@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Pets</h2>
+
+{% for p in pets %}
+<div class="card" style="margin-bottom:10px;">
+    <h3>{{ p.pet_name }}</h3>
+    <p>Owner: {{ p.owner_name }}</p>
+</div>
+{% endfor %}
+
+{% endblock %}

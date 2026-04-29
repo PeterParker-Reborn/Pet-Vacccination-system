@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Vaccination Records</h2>
+
+{% for r in records %}
+<div class="card" style="margin-bottom:15px; border-left:5px solid #10B981;">
+    <h3>{{ r.pet_name }}</h3>
+    <p>{{ r.vaccine_name }}</p>
+    <p>{{ r.vaccination_date }}</p>
+    <p>{{ r.next_due_date }}</p>
+</div>
+{% endfor %}
+
+{% endblock %}

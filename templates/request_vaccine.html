@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+    <h2>Request Vaccination 🐾</h2>
+
+    <form method="POST">
+
+        <label>Select Pet:</label>
+        <select name="pet_id" required>
+            {% for p in pets %}
+                <option value="{{ p.pet_id }}">{{ p.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Select Vaccine:</label>
+        <select name="vaccine_id" required>
+            {% for v in vaccines %}
+                <option value="{{ v.vaccine_id }}">{{ v.vaccine_name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Preferred Date:</label>
+        <input type="date" name="preferred_date" required>
+
+        <button type="submit">Submit Request</button>
+
+    </form>
+</div>
+
+{% endblock %}

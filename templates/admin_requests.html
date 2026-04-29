@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Vaccination Requests 🏥</h2>
+
+<hr style="border:none; height:1px; background:#eee; margin-bottom:20px;">
+
+<div class="card">
+
+    {% if requests %}
+        <table style="width:100%; border-collapse: collapse;">
+
+            <tr style="background:#FBBF24;">
+                <th>Pet</th>
+                <th>Vaccine</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for r in requests %}
+            <tr style="border-bottom:1px solid #eee; text-align:center;">
+                <td>{{ r.pet_name }}</td>
+                <td>{{ r.vaccine_name }}</td>
+                <td>{{ r.preferred_date }}</td>
+
+                <td>
+                    {% if r.status == 'pending' %}
+                        <span style="color:orange; font-weight:bold;">Pending</span>
+                    {% elif r.status == 'approved' %}
+                        <span style="color:green; font-weight:bold;">Approved</span>
+                    {% else %}
+                        <span style="color:red; font-weight:bold;">Rejected</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if r.status == 'pending' %}
+                        <a href="/approve_request/{{ r.request_id }}" class="btn">Approve</a>
+                        <a href="/reject_request/{{ r.request_id }}" class="btn" style="background:#FB7185;">Reject</a>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    {% else %}
+        <p style="color:#666;">No requests available</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}
